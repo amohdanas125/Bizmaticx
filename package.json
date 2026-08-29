@@ -1,0 +1,15 @@
+{
+  "name": "bizmatics",
+  "version": "1.0.0",
+  "description": "BizmaticX Agency Website with Supabase Storage, Database, and Auth",
+  "main": "admin.js",
+  "scripts": {
+    "start": "node scripts/dev-server.mjs",
+    "test": "node scratch/verify-supabase.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {}
+}

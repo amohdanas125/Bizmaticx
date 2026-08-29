@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BizmaticX — Digital Marketing Agency. We Build Digital Empires. Fuel Your Business With Digital Power.">
+  <title>BizmaticX — Digital Marketing Agency</title>
+  
+  <meta property="og:title" content="BizmaticX — Digital Marketing Agency">
+  <meta property="og:description" content="We partner with brands to craft powerful digital identities. Powered by AI & Machine Learning.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- WhatsApp Float -->
+<a id="wa-float" href="https://wa.me/916307420044" target="_blank" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" width="32" height="32" fill="white">
+    <path d="M16 2C8.268 2 2 8.268 2 16c0 2.49.651 4.827 1.786 6.858L2 30l7.352-1.762A13.93 13.93 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.5a11.46 11.46 0 01-5.82-1.584l-.417-.248-4.365 1.045 1.079-4.256-.274-.437A11.47 11.47 0 014.5 16C4.5 9.649 9.649 4.5 16 4.5S27.5 9.649 27.5 16 22.351 27.5 16 27.5zm6.29-8.57c-.345-.172-2.04-1.006-2.356-1.12-.316-.115-.546-.172-.776.172-.23.344-.89 1.12-1.09 1.35-.2.23-.4.258-.745.086-.345-.172-1.456-.537-2.772-1.711-1.025-.914-1.717-2.043-1.919-2.387-.2-.345-.021-.531.15-.703.155-.155.345-.4.517-.6.172-.2.23-.344.345-.573.115-.23.057-.43-.028-.602-.086-.172-.776-1.87-1.063-2.561-.28-.672-.563-.58-.776-.59-.2-.01-.43-.012-.66-.012-.23 0-.602.086-.917.43-.316.344-1.204 1.178-1.204 2.87 0 1.692 1.233 3.327 1.405 3.556.172.23 2.427 3.706 5.879 5.195.821.355 1.462.566 1.961.725.824.262 1.574.225 2.167.137.66-.099 2.04-.833 2.327-1.638.287-.804.287-1.493.2-1.638-.086-.143-.316-.23-.66-.4z"/>
+  </svg>
+</a>
+
+<!-- Navbar -->
+<nav id="navbar" style="background-color: black;">
+  <a href="#hero" class="nav-logo">
+    <img src="headLogo.png" alt="BizmaticX" class="logo-img" style="height:52px;width:auto;object-fit:contain;">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#showcase">Portfolio</a></li>
+    <li><a href="#presentations">Presentations</a></li>
+    <li><a href="#package">Packages</a></li>
+    <li><a href="#webdev">Web Dev</a></li>
+    <li><a href="#why">Why Us</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Get Started</button>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#services" class="mob-link">Services</a>
+  <a href="#showcase" class="mob-link">Portfolio</a>
+  <a href="#presentations" class="mob-link">Presentations</a>
+  <a href="#package" class="mob-link">Packages</a>
+  <a href="#webdev" class="mob-link">Web Dev</a>
+  <a href="#why" class="mob-link">Why Us</a>
+  <a href="#cta" class="mob-link">Contact</a>
+</div>
+
+<!-- CINEMATIC SCROLL ANIMATION -->
+<section id="cinematic-scroll">
+  <canvas id="cinematic-canvas"></canvas>
+  <div id="cinematic-loader">
+    <div class="cinematic-loader-bar"></div>
+    <span class="cinematic-loader-text">Loading cinematic...</span>
+  </div>
+</section>
+
+<!-- HERO SECTION -->
+<!-- <section id="hero">
+  <div class="video-bg">
+    <video id="hero-video" autoplay muted loop playsinline poster="" data-src="hero-bg.mp4">
+    
+    </video>
+    <div class="video-overlay hero-overlay"></div>
+  </div>
+  <canvas id="star-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-tag">Digital Marketing Agency — Est. 2025</div>
+    <h1 class="hero-h1">
+      <div class="shimmer" data-text="We Build">We Build</div>
+      <div class="shimmer" data-text="Digital">Digital</div>
+      <div class="shimmer" data-text="Empires">Empires</div>
+    </h1>
+    <p class="hero-badge">BizmaticX — Fuel Your Business With Digital Power</p>
+    <div class="hero-line"></div>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore Services</button>
+      <a href="#package" class="btn-secondary">View Packages ↓</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-chevron"></div>
+  </div>
+</section> -->
+
+<!-- ABOUT SECTION -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <span class="section-label reveal">About BizmaticX</span>
+      <h2 class="section-title reveal">Dedicated.<br>Creative.<br><span class="accent">Results-Driven.</span></h2>
+      <div class="divider reveal"></div>
+      <p class="section-desc reveal">We partner with brands to craft powerful digital identities. Powered by AI & Machine Learning, we bring affordable, transparent, and extraordinary growth strategies.</p>
+      <div class="stats-grid">
+        <div class="stat-card reveal"><div class="stat-num counter" data-target="16">0</div><div class="stat-label">Services Offered</div></div>
+        <div class="stat-card reveal"><div class="stat-num">100%</div><div class="stat-label">Transparent</div></div>
+        <div class="stat-card reveal"><div class="stat-num">AI</div><div class="stat-label">Powered Design</div></div>
+        <div class="stat-card reveal"><div class="stat-num counter" data-target="24">0</div><div class="stat-label">Hr Support</div></div>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <div class="about-video-container">
+        <video class="about-video" autoplay muted loop playsinline data-src="showcase-1.mp4"></video>
+        <div class="about-video-glow"></div>
+      </div>
+      <div class="orbit-container">
+        <div class="orbit-core">
+          <img src="logo.png" alt="BizmaticX" style="width:80px;height:80px;object-fit:contain;border-radius:50%;">
+        </div>
+        <div class="orbit-ring"><div class="orbit-dot"></div></div>
+        <div class="orbit-ring"><div class="orbit-dot sky"></div></div>
+        <div class="orbit-ring"><div class="orbit-dot"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES 1 -->
+<section id="services" >
+  <div class="services-section-header ">
+    <span class="section-label reveal">What We Do</span>
+    <h2 class="section-title reveal clip-reveal">Digital Solutions That <span class="accent">Drive Real Results</span></h2>
+    <p class="section-subtitle reveal">16 powerful services crafted to grow your brand in the digital world.</p>
+  </div>
+  <div class="svc-grid">
+    <div class="svc-card reveal">
+      <div class="svc-video-wrap">
+        <video class="svc-video" muted loop playsinline webkit-playsinline data-src="./videos/SMM.mp4" poster=""></video>
+        <div class="svc-video-overlay"></div>
+      </div>
+      <div class="svc-card-body">
+        <div class="svc-card-top"><div class="svc-icon-wrap">📱</div><div class="svc-card-title">Social Media Marketing (SMM)</div></div>
+        <div class="svc-card-desc">We help your business get noticed on social media with strategic posts and campaigns that connect with your audience and generate real leads.</div>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-video-wrap">
+        <video class="svc-video" muted loop playsinline webkit-playsinline data-src="./videos/SMO.mp4" poster=""></video>
+        <div class="svc-video-overlay"></div>
+      </div>
+      <div class="svc-card-body">
+        <div class="svc-card-top"><div class="svc-icon-wrap">📣</div><div class="svc-card-title">Social Media Optimization (SMO)</div></div>
+        <div class="svc-card-desc">Complete profile optimization, professional branding setup, and improved visibility so the right people find you across all platforms.</div>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-video-wrap">
+        <video class="svc-video" muted loop playsinline webkit-playsinline data-src="./videos/GD.mp4" poster=""></video>
+        <div class="svc-video-overlay"></div>
+      </div>
+      <div class="svc-card-body">
+        <div class="svc-card-top"><div class="svc-icon-wrap">🎨</div><div class="svc-card-title">Graphic Designing & Video Editing</div></div>
+        <div class="svc-card-desc">Stunning visuals, reels and video content crafted to make your brand impossible to ignore across every platform and format.</div>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-video-wrap">
+        <video class="svc-video" muted loop playsinline webkit-playsinline data-src="./videos/SEO.mp4" poster=""></video>
+        <div class="svc-video-overlay"></div>
+      </div>
+      <div class="svc-card-body">
+        <div class="svc-card-top"><div class="svc-icon-wrap">🔍</div><div class="svc-card-title">Search Engine Optimization (SEO)</div></div>
+        <div class="svc-card-desc">On-page, off-page and technical SEO strategies to rank higher on Google and capture organic traffic at scale without wasting budget.</div>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-video-wrap">
+        <video class="svc-video" muted loop playsinline webkit-playsinline data-src="./videos/ContWri.mp4" poster=""></video>
+        <div class="svc-video-overlay"></div>
+      </div>
+      <div class="svc-card-body">
+        <div class="svc-card-top"><div class="svc-icon-wrap">✍️</div><div class="svc-card-title">Content Writing & Optimization</div></div>
+        <div class="svc-card-desc">Good content builds trust. We create SEO-optimized blogs, posts and copies that tell your brand story and bring people closer to you.</div>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-video-wrap">
+        <video class="svc-video" muted loop playsinline webkit-playsinline data-src="./videos/WebDev.mp4" poster=""></video>
+        <div class="svc-video-overlay"></div>
+      </div>
+      <div class="svc-card-body">
+        <div class="svc-card-top"><div class="svc-icon-wrap">💻</div><div class="svc-card-title">Website & App Development</div></div>
+        <div class="svc-card-desc">We build websites that are easy to use, fast, and beautiful. Dynamic, mobile-responsive sites built for speed, security, and conversions.</div>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-video-wrap">
+        <video class="svc-video" muted loop playsinline webkit-playsinline data-src="./videos/IVR.mp4" poster=""></video>
+        <div class="svc-video-overlay"></div>
+      </div>
+      <div class="svc-card-body">
+        <div class="svc-card-top"><div class="svc-icon-wrap">📞</div><div class="svc-card-title">IVR Number</div></div>
+        <div class="svc-card-desc">Professional interactive voice response systems that streamline your customer communication and create a polished business image.</div>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-video-wrap">
+        <video class="svc-video" muted loop playsinline webkit-playsinline data-src="./videos/influencer.mp4" poster=""></video>
+        <div class="svc-video-overlay"></div>
+      </div>
+      <div class="svc-card-body">
+        <div class="svc-card-top"><div class="svc-icon-wrap">🌟</div><div class="svc-card-title">Influencer Marketing</div></div>
+        <div class="svc-card-desc">Strategic influencer partnerships that amplify your brand voice and drive authentic, measurable engagement with your target audience.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES 2 -->
+<section id="services2">
+  <div class="services-section-header">
+    <span class="section-label reveal">More Power</span>
+    <h2 class="section-title reveal clip-reveal">Even More <span class="accent">Ways to Grow</span></h2>
+  </div>
+  <div class="svc-grid">
+    <div class="svc-card reveal">
+      <div class="svc-video-wrap">
+        <video class="svc-video" muted loop playsinline webkit-playsinline data-src="./videos/More_ways/paid_advertisment.mp4" poster=""></video>
+        <div class="svc-video-overlay"></div>
+      </div>
+      <div class="svc-card-body">
+        <div class="svc-card-top"><div class="svc-icon-wrap">💰</div><div class="svc-card-title">Paid Advertising (PPC & Social Ads)</div></div>
+        <div class="svc-card-desc">We run ads that reach the right people at the right time so you don't waste money and get real, measurable results every campaign.</div>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-video-wrap">
+        <video class="svc-video" muted loop playsinline webkit-playsinline data-src="./videos/More_ways/GMB.mp4" poster=""></video>
+        <div class="svc-video-overlay"></div>
+      </div>
+      <div class="svc-card-body">
+        <div class="svc-card-top"><div class="svc-icon-wrap">🗺️</div><div class="svc-card-title">Google My Business (GMB)</div></div>
+        <div class="svc-card-desc">Optimize your local presence so customers find you first on Google Maps and Search. Dominate your local market with a complete GMB strategy.</div>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-video-wrap">
+        <video class="svc-video" muted loop playsinline webkit-playsinline data-src="./videos/More_ways/Email_marketing.mp4" poster=""></video>
+        <div class="svc-video-overlay"></div>
+      </div>
+      <div class="svc-card-body">
+        <div class="svc-card-top"><div class="svc-icon-wrap">📧</div><div class="svc-card-title">Email Marketing</div></div>
+        <div class="svc-card-desc">Stay in touch with your customers. Targeted email campaigns that nurture leads and turn subscribers into loyal, repeat buyers.</div>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-video-wrap">
+        <video class="svc-video" muted loop playsinline webkit-playsinline data-src="./videos/More_ways/Outdoor_marketing.mp4" poster=""></video>
+        <div class="svc-video-overlay"></div>
+      </div>
+      <div class="svc-card-body">
+        <div class="svc-card-top"><div class="svc-icon-wrap">🏙️</div><div class="svc-card-title">Outdoor Marketing</div></div>
+        <div class="svc-card-desc">Physical world visibility — hoardings, banners and OOH advertising that gives your brand a strong presence beyond the digital space.</div>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-video-wrap">
+        <video class="svc-video" muted loop playsinline webkit-playsinline data-src="./videos/More_ways/PR.mp4" poster=""></video>
+        <div class="svc-video-overlay"></div>
+      </div>
+      <div class="svc-card-body">
+        <div class="svc-card-top"><div class="svc-icon-wrap">📰</div><div class="svc-card-title">PR & Media Coverage (Digital PR)</div></div>
+        <div class="svc-card-desc">Get your brand featured in top publications and digital media outlets to build authority, trust and massive brand awareness at scale.</div>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-video-wrap">
+        <video class="svc-video" muted loop playsinline webkit-playsinline data-src="./videos/More_ways/Whatsapp.mp4" poster=""></video>
+        <div class="svc-video-overlay"></div>
+      </div>
+      <div class="svc-card-body">
+        <div class="svc-card-top"><div class="svc-icon-wrap">💬</div><div class="svc-card-title">WhatsApp & SMS Marketing</div></div>
+        <div class="svc-card-desc">Direct-to-customer messaging campaigns with unmatched open rates. Reach your audience instantly where they're most active every day.</div>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-video-wrap">
+        <video class="svc-video" muted loop playsinline webkit-playsinline data-src="./videos/More_ways/E_comm.mp4" poster=""></video>
+        <div class="svc-video-overlay"></div>
+      </div>
+      <div class="svc-card-body">
+        <div class="svc-card-top"><div class="svc-icon-wrap">🛒</div><div class="svc-card-title">E-Commerce Marketing</div></div>
+        <div class="svc-card-desc">Your brand should sell more online. End-to-end e-commerce strategies — from product listings to performance ads that drive consistent sales.</div>
+      </div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-video-wrap">
+        <video class="svc-video" muted loop playsinline webkit-playsinline data-src="./videos/More_ways/Print.mp4" poster=""></video>
+        <div class="svc-video-overlay"></div>
+      </div>
+      <div class="svc-card-body">
+        <div class="svc-card-top"><div class="svc-icon-wrap">📦</div><div class="svc-card-title">Packaging & Print Services</div></div>
+        <div class="svc-card-desc">Premium print design and packaging solutions that make your product look unique and feel special on every shelf and in every customer's hand.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO SHOWCASE (DYNAMIC) -->
+<section id="showcase">
+  <div class="services-section-header">
+    <span class="section-label reveal">Our Work</span>
+    <h2 class="section-title reveal">Video <span class="accent">Portfolio</span></h2>
+    <p class="section-subtitle reveal">See our creative work in action</p>
+  </div>
+  <div class="showcase-wrapper">
+    <div class="showcase-track" id="showcaseTrack">
+      <!-- Showcase cards dynamically rendered by showcase.js -->
+    </div>
+  </div>
+</section>
+
+
+
+<!-- PRESENTATIONS (CLIENT DECKS) -->
+<section id="presentations">
+  <div class="services-section-header">
+    <span class="section-label reveal">Client Decks</span>
+    <h2 class="section-title reveal">Strategy & Growth <span class="accent">Presentations</span></h2>
+    <p class="section-subtitle reveal">Explore our pitch decks, client campaign blueprints, and digital strategy presentations.</p>
+  </div>
+  
+  <div class="presentations-container">
+
+
+    <div class="presentations-grid" id="presentationsGrid">
+      <!-- Presentation cards dynamically rendered by presentations.js -->
+    </div>
+    
+    <div class="presentations-empty" id="presentationsEmpty" style="display: none;">
+      <div class="empty-icon">📊</div>
+      <h3 class="empty-title">No Presentations Published Yet</h3>
+      <p class="empty-desc">Client presentation decks will appear here once uploaded via the admin dashboard.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Video Lightbox Modal -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close video player">✕</button>
+  <video id="lightbox-video" controls></video>
+</div>
+
+<!-- Presentation Viewer Lightbox Modal (Left Thumbnails + Right Slide Stage) -->
+<div class="pdf-lightbox" id="pdfLightbox" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="pdf-lightbox-backdrop" id="pdfLightboxBackdrop"></div>
+  
+  <div class="pdf-lightbox-container">
+    <!-- Top Modal Header -->
+    <div class="pdf-lightbox-header">
+      <div class="pdf-lightbox-info">
+        <span class="pdf-deck-badge" id="pdfDeckBadge">PPTX</span>
+        <div class="pdf-lightbox-meta">
+          <h3 class="pdf-lightbox-title" id="pdfLightboxTitle">Presentation Title</h3>
+          <span class="pdf-lightbox-client" id="pdfLightboxClient">Client Name</span>
+        </div>
+      </div>
+
+      <div class="pdf-lightbox-controls">
+        <div class="pdf-control-group pdf-action-group">
+          <a class="pdf-btn pdf-btn-action" id="openNewTabBtn" href="#" target="_blank" rel="noopener noreferrer" title="Open Presentation in New Tab">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <span class="pdf-btn-text">Open New Tab</span>
+          </a>
+          <a class="pdf-btn pdf-btn-action" id="pdfDownloadBtn" href="#" download title="Download PowerPoint File (.pptx)" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            <span class="pdf-btn-text" id="pdfDownloadBtnText">Download PPTX</span>
+          </a>
+        </div>
+
+        <button class="pdf-lightbox-close" id="pdfLightboxClose" aria-label="Close presentation viewer">✕</button>
+      </div>
+    </div>
+
+    <!-- Viewer Body -->
+    <div class="pdf-viewer-body" id="pdfViewerBody">
+      <!-- Standard PDF Document Viewer -->
+      <iframe id="deckViewerIframe" class="deck-viewer-iframe" src="" width="100%" height="100%" frameborder="0" style="display: none; width: 100%; height: 100%; min-height: 500px; border: none; border-radius: 8px;"></iframe>
+
+      <div class="pdf-loader" id="pdfLoader" style="display: none;">
+        <div class="pdf-spinner"></div>
+        <span class="pdf-loader-text" id="pdfLoaderText">Loading Presentation...</span>
+      </div>
+      
+      <!-- Interactive Slide Deck Viewer (disabled for PPTX) -->
+      <div class="pptx-player-container" id="pptxPlayerContainer" style="display: none !important;">
+        <!-- Left Thumbnails Sidebar (matches user's screenshot) -->
+        <aside class="pptx-sidebar" id="pptxSidebar">
+          <div class="pptx-sidebar-header">
+            <span class="pptx-sidebar-title">SLIDES</span>
+            <span class="pptx-sidebar-badge" id="pptxSidebarCount">22</span>
+          </div>
+          <div class="pptx-thumbnails-scroll" id="pptxThumbnailsScroll">
+            <!-- Thumbnail cards injected dynamically -->
+          </div>
+        </aside>
+
+        <!-- Right Main Stage -->
+        <main class="pptx-main-viewport" id="pptxMainViewport">
+          <div class="pptx-player-stage-wrap">
+            <button type="button" class="stage-arrow-btn stage-arrow-left" id="stageArrowLeft" title="Previous Slide (←)">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+
+            <div class="pptx-player-stage" id="pptxPlayerStage">
+              <canvas id="pptxSlideCanvas" class="pptx-slide-canvas" width="1280" height="720"></canvas>
+              <video id="pptxSlideVideo" class="pptx-slide-video" controls autoplay loop playsinline style="display: none; width: 100%; height: 100%; object-fit: contain; background: #000; border-radius: 12px;"></video>
+            </div>
+
+            <button type="button" class="stage-arrow-btn stage-arrow-right" id="stageArrowRight" title="Next Slide (→)">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+
+          <!-- Player Bottom Controls Bar -->
+          <div class="pptx-player-bar">
+            <div class="pptx-controls-left">
+              <button type="button" class="pptx-control-btn" id="btnPrevSlide" title="Previous Slide">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                <span>Prev</span>
+              </button>
+              <button type="button" class="pptx-control-btn" id="btnPlayPause" title="Auto Play Presentation">
+                <svg id="playIcon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="pauseIcon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="display: none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                <span id="playPauseText">Play</span>
+              </button>
+              <button type="button" class="pptx-control-btn" id="btnNextSlide" title="Next Slide">
+                <span>Next</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+
+            <div class="pptx-controls-center">
+              <span class="pptx-slide-counter" id="pptxSlideCounter">Slide 1 of 22</span>
+            </div>
+
+            <div class="pptx-controls-right">
+              <span id="playerDeckSourceBadge" style="font-size: 0.78rem; color: #38bdf8; font-weight: 600;">PowerPoint Deck</span>
+            </div>
+          </div>
+        </main>
+      </div>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+<!-- PACKAGE -->
+<section id="package">
+  <div class="video-bg">
+    <video class="section-video-bg" autoplay muted loop playsinline data-src="./videos/More_ways/GMB.mp4"></video>
+    <div class="video-overlay package-overlay"></div>
+  </div>
+  <div style="text-align:center;margin-bottom:4rem;position:relative;z-index:2">
+    <span class="section-label reveal">Featured Package</span>
+    <h2 class="section-title reveal" style="color:#111">Social Media <span class="accent">Marketing</span></h2>
+    <div class="divider reveal" style="margin:1.5rem auto"></div>
+  </div>
+  <div class="package-grid" style="position:relative;z-index:2">
+    <div class="checklist-wrap">
+      <div class="checklist-rail"><div class="checklist-rail-fill" id="checklistFill"></div></div>
+      <ul class="checklist" id="pkgChecklist">
+        <li><div><strong>Social Media Optimization</strong> — Complete profile setup, professional branding & improved visibility</div></li>
+        <li><div><strong>Daily Account Management</strong> — Content planning, scheduling & audience monitoring</div></li>
+        <li><div><strong>12 High-Quality Graphic Posts</strong> — Per month, designed for maximum engagement</div></li>
+        <li><div><strong>6 Engaging Reels</strong> — Professional video content every month</div></li>
+        <li><div><strong>Video Editing Included</strong> — All reels and story content fully edited</div></li>
+        <li><div><strong>Meta Ads Management</strong> — Instagram advertising with full campaign optimization</div></li>
+        <li><div><strong>Audience Targeting</strong> — Precision targeting to reach your ideal customers</div></li>
+        <li><div><strong>Monthly Reporting</strong> — Transparent analytics and performance insights</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WEBSITE DEV -->
+<section id="webdev">
+  <div class="webdev-grid">
+    <div class="webdev-visual reveal from-left">
+      <div class="browser-bar">
+        <div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div>
+        <div class="browser-url">https://healthrecoverywork.in/</div>
+      </div>
+      <div class="browser-content">
+        <div class="browser-video-wrap">
+          <video id="webdev-video" class="browser-mockup-video" autoplay muted loop playsinline data-src="./videos/webdev-demo.mp4"></video>
+          <div class="browser-video-fallback">YOUR WEBSITE</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <span class="section-label reveal">Development</span>
+      <h2 class="section-title reveal">Website <span class="accent">Development</span></h2>
+      <div class="divider reveal"></div>
+      <p class="section-desc reveal">A fully professional, business-ready website designed and built to convert visitors into customers.</p>
+      <ul class="checklist" style="margin-top:2rem">
+        <li class="reveal"><div><strong>Dynamic, Customized Website</strong> built to your brand</div></li>
+        <li class="reveal"><div><strong>Mobile-Responsive Design</strong> — works on all devices</div></li>
+        <li class="reveal"><div><strong>SEO-Friendly Structure</strong> for better Google visibility</div></li>
+        <li class="reveal"><div><strong>Custom UI/UX Design</strong> aligned with brand</div></li>
+        <li class="reveal"><div><strong>Fast & Secure Framework</strong> — optimized performance</div></li>
+        <li class="reveal"><div><strong>Professional Email ID</strong> — info@yourcompany.com setup</div></li>
+        <li class="reveal"><div><strong>Free Technical Support</strong> post-launch included</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div style="text-align:center;margin-bottom:1rem">
+    <span class="section-label reveal">Why BizmaticX</span>
+    <h2 class="section-title reveal">Why <span class="accent">Choose Us?</span></h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-img-wrap">
+        <img class="why-img" src="./images/personal.png" alt="Personalized Attention" loading="lazy">
+      </div>
+      <div class="why-icon">⚡</div>
+      <div class="why-title">Personalized Attention</div>
+      <div class="why-text">Your project is our priority. Dedicated account management with direct communication — no middlemen, no delays.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-img-wrap">
+        <img class="why-img" src="./images/ai.png" alt="AI & ML Powered" loading="lazy">
+      </div>
+      <div class="why-icon">🤖</div>
+      <div class="why-title">AI & ML Powered</div>
+      <div class="why-text">Fresh, modern design approach powered by Artificial Intelligence and Machine Learning insights for data-driven results.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-img-wrap">
+        <img class="why-img" src="./images/Transparent.png" alt="Transparent Communication" loading="lazy">
+      </div>
+      <div class="why-icon">💬</div>
+      <div class="why-title">Transparent Communication</div>
+      <div class="why-text">No hidden surprises. Clear timelines, detailed reporting, and honest updates every step of the way.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-img-wrap">
+        <img class="why-img" src="./images/affordable.png" alt="Affordable Pricing" loading="lazy">
+      </div>
+      <div class="why-icon">💰</div>
+      <div class="why-title">Affordable Pricing</div>
+      <div class="why-text">Premium quality at accessible price points. We believe great digital marketing shouldn't require an enterprise budget.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="video-bg">
+    <video class="section-video-bg" autoplay muted loop playsinline data-src="./videos/cta_demo.mp4"></video>
+    <div class="video-overlay cta-overlay"></div>
+  </div>
+  <div class="cta-glow"></div>
+  <span class="section-label reveal" style="display:block;text-align:center;position:relative;z-index:2">Ready to Grow?</span>
+  <h2 class="cta-title reveal" style="position:relative;z-index:2">Let's Grow<br><span class="accent">Together</span></h2>
+  <p class="cta-sub reveal" style="position:relative;z-index:2">Take your brand to the next level with BizmaticX</p>
+  <div class="cta-btns" style="position:relative;z-index:2">
+    <a href="tel:6307420044" class="btn-primary reveal">📞 Call Now</a>
+    <a href="mailto:bizmaticxmarketing@gmail.com" class="btn-secondary reveal" id="emailUsBtn" onclick="handleEmailUsClick(event)">✉ Email Us</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <span class="footer-logo"><img src="headLogo.png" alt="BizmaticX" class="logo-img" style="height:60px;width:auto;object-fit:contain;"></span>
+      <p class="footer-tagline">Building strong partnerships and growing together. We help your business succeed in the digital world with smart strategies and creative solutions.</p>
+    </div>
+    <div>
+      <div class="footer-h">Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">Social Media Marketing</a></li>
+        <li><a href="#services">SEO & Content</a></li>
+        <li><a href="#webdev">Website Development</a></li>
+        <li><a href="#services2">Paid Advertising</a></li>
+        <li><a href="#services">Video Editing</a></li>
+        <li><a href="#services">Graphic Designing</a></li>
+        <li><a href="#services2">Meta Ads</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-h">Contact</div>
+      <a href="tel:6307420044" class="contact-item"><span class="contact-icon">📞</span> 6307420044</a>
+      <a href="tel:7056156719" class="contact-item"><span class="contact-icon">📞</span> 7056156719</a>
+      <a href="mailto:bizmaticxmarketing@gmail.com" class="contact-item" onclick="handleEmailUsClick(event)"><span class="contact-icon">✉</span> bizmaticxmarketing@gmail.com</a>
+      <div class="contact-item"><span class="contact-icon">📍</span> India</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 BizmaticX — All Rights Reserved</span>
+    <div class="social-links">
+      <a href="#" class="social-link" aria-label="Facebook">f</a>
+      <a href="#" class="social-link" aria-label="Instagram">ig</a>
+    </div>
+  </div>
+</footer>
+
+<!-- JSZip for PPTX First Slide Extraction -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<!-- Supabase SDK & Data Layer -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="db-config.js?v=4.5"></script>
+<script src="presentations.js?v=4.5"></script>
+<script src="showcase.js?v=4.5"></script>
+<script src="script.js?v=4.5"></script>
+</body>
+</html>
